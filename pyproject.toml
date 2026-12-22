@@ -16,9 +16,15 @@ dependencies = [
     "keyring (>=25.6.0,<26)",
     "platformdirs>=4.3,<5",
     "pyperclip (>=1.9.0,<2)",
-    "requests (>=2.32.4,<3)",
+    "requests>=2.33.0,<3",
     "tabulate (>=0.9.0,<1)",
     "tomlkit>=0.13,<1",
+    "aiohttp>=3.14.4",  # added by audit-dependencies
+    "certifi>=2026.10.18",  # added by audit-dependencies
+    "idna>=3.15",  # added by audit-dependencies
+    "jaraco-context>=6.1.0",  # added by audit-dependencies
+    "multidict>=6.9.1",  # added by audit-dependencies
+    "urllib3>=2.8.0",  # added by audit-dependencies
 ]
 
 [dependency-groups]
@@ -26,13 +32,20 @@ docs = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.7.7,<10",
     "mkdocstrings[python]>=1.0.4,<2",
+    "jinja2>=3.1.6",  # added by audit-dependencies
+    "markdown>=3.8.1",  # added by audit-dependencies
+    "pygments>=2.20.0",  # added by audit-dependencies
+    "pymdown-extensions>=11.0.1",  # added by audit-dependencies
+    "pyyaml>=5.4",  # added by audit-dependencies
 ]
 test = [
     "pytest>=9.0.3,<10",
     "pytest-cov>=7.1,<8",
+    "pygments>=2.20.0",  # added by audit-dependencies
 ]
 secrets = [
     "detect-secrets>=1.5,<2",
+    "pyyaml>=5.4",  # added by audit-dependencies
 ]
 dev = [
     {include-group = "docs"},
@@ -46,6 +59,8 @@ dev = [
     "types-pyperclip>=1.11.0.20260508",
     "types-tabulate>=0.10.0.20260508",
     "vulture>=2.16,<3",
+    "filelock>=4.3.0",  # added by audit-dependencies
+    "virtualenv>=21.14.13",  # added by audit-dependencies
 ]
 
 [project.scripts]
@@ -142,3 +157,18 @@ ignore_names = [
     "ipregistryco",
     "virustotalcom",
 ]
+
+[tool.audit-dependencies.transitive]
+aiohttp = { safe-floor = "3.14.4", used-by = ["ipinfo"] }
+certifi = { safe-floor = "2026.10.18", used-by = ["detect-secrets", "ipinfo", "mkdocs-material", "requests"] }
+filelock = { safe-floor = "4.3.0", used-by = ["pre-commit"] }
+idna = { safe-floor = "3.15", used-by = ["detect-secrets", "ipinfo", "mkdocs-material", "requests"] }
+jaraco-context = { safe-floor = "6.1.0", used-by = ["keyring"] }
+jinja2 = { safe-floor = "3.1.6", used-by = ["mkdocs", "mkdocs-material", "mkdocstrings"] }
+markdown = { safe-floor = "3.8.1", used-by = ["mkdocs", "mkdocs-material", "mkdocstrings"] }
+multidict = { safe-floor = "6.9.1", used-by = ["ipinfo"] }
+pygments = { safe-floor = "2.20.0", used-by = ["mkdocs-material", "pytest", "pytest-cov"] }
+pymdown-extensions = { safe-floor = "11.0.1", used-by = ["mkdocs-material", "mkdocstrings"] }
+pyyaml = { safe-floor = "5.4", used-by = ["detect-secrets", "mkdocs", "mkdocs-material", "mkdocstrings", "pre-commit"] }
+urllib3 = { safe-floor = "2.8.0", used-by = ["detect-secrets", "ipinfo", "mkdocs-material", "requests"] }
+virtualenv = { safe-floor = "21.14.13", used-by = ["pre-commit"] }
