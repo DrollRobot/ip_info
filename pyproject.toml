@@ -10,10 +10,9 @@ name = "ip_info"
 version = "1.8.0"
 description = "Queries multiple providers for information about IP addresses."
 readme = "README.md"
-requires-python = "~=3.14.10"
+requires-python = "==3.14.*"
 dependencies = [
     "ipinfo (>=5.1.1,<6)",
-    # Required, not only an extra: the OS keyring is ip_info's only secret backend.
     "keyring (>=25.6.0,<26)",
     "platformdirs>=4.3,<5",
     "pyperclip (>=1.9.0,<2)",
@@ -22,23 +21,14 @@ dependencies = [
     "tomlkit>=0.13,<1",
 ]
 
-[project.optional-dependencies]
-# Credential-backend extras: each installs what one secret backend needs, so
-# the end user picks a backend at install time (e.g. 'uv sync --extra keyring'
-# or 'pip install <package>[keyvault]'). Contributors install all of them with
-# 'uv sync --all-extras'. Delete an extra together with its backend module.
-keyring = [
-    "keyring>=25.0,<26",
-]
-
 [dependency-groups]
 docs = [
     "mkdocs>=1.6,<2",
-    "mkdocs-material>=9.7.7,<10",  # GHSA-xvg9-69gf-fjrf
+    "mkdocs-material>=9.7.7,<10",
     "mkdocstrings[python]>=1.0.4,<2",
 ]
 test = [
-    "pytest>=9.0.3,<10",  # GHSA-6w46-j5rx-g56g
+    "pytest>=9.0.3,<10",
     "pytest-cov>=7.1,<8",
 ]
 secrets = [
@@ -57,21 +47,6 @@ dev = [
     "types-tabulate>=0.10.0.20260508",
     "vulture>=2.16,<3",
 ]
-
-[tool.uv]
-# Oldest uv that can install the Python versions CI tests. CI installs the
-# newest uv that meets it; local uv refuses to run if older.
-required-version = ">=0.13.7"
-constraint-dependencies = [
-    "cryptography>=50.0.0",  # GHSA-g6cj-pr64-35w5; prune when upstream requires it
-    "virtualenv>=21.14.9",  # GHSA-hhxq-47xx-j5xx and 11 more; prune when upstream requires it
-]
-
-[tool.uv.extra-build-variables]
-# PyYAML has no prebuilt cp315 wheel, so on that Python it builds from source, and
-# its optional C extension needs a compiler (MSVC on Windows). Build it as pure Python.
-# Remove once PyYAML publishes a cp315 wheel.
-pyyaml = { PYYAML_FORCE_LIBYAML = "0" }
 
 [project.scripts]
 ip_info = "ip_info.main:cli"

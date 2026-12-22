@@ -1,12 +1,6 @@
 version = 1
 revision = 5
-requires-python = ">=3.14.10, <3.15"
-
-[manifest]
-constraints = [
-    { name = "cryptography", specifier = ">=50.0.0" },
-    { name = "virtualenv", specifier = ">=21.14.9" },
-]
+requires-python = "==3.14.*"
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -559,11 +553,6 @@ dependencies = [
     { name = "tomlkit" },
 ]
 
-[package.optional-dependencies]
-keyring = [
-    { name = "keyring" },
-]
-
 [package.dev-dependencies]
 dev = [
     { name = "debugpy" },
@@ -598,14 +587,12 @@ test = [
 requires-dist = [
     { name = "ipinfo", specifier = ">=5.1.1,<6" },
     { name = "keyring", specifier = ">=25.6.0,<26" },
-    { name = "keyring", marker = "extra == 'keyring'", specifier = ">=25.0,<26" },
     { name = "platformdirs", specifier = ">=4.3,<5" },
     { name = "pyperclip", specifier = ">=1.9.0,<2" },
     { name = "requests", specifier = ">=2.32.4,<3" },
     { name = "tabulate", specifier = ">=0.9.0,<1" },
     { name = "tomlkit", specifier = ">=0.13,<1" },
 ]
-provides-extras = ["keyring"]
 
 [package.metadata.requires-dev]
 dev = [
